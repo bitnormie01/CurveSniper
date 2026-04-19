@@ -203,3 +203,19 @@ in memory — each token is scored exactly once.
 - 5-second timeout per call, no retries.
 
 See `src/dgrid/` for the implementation.
+
+## Execution Agent (CurveSniper component)
+
+The `ExecutionAgent` spends BNB. It enforces three gates before any swap:
+
+1. `AUTONOMOUS_MODE=true` (hard kill switch)
+2. `graduationScore >= GRADUATION_THRESHOLD` (DGrid)
+3. Guardian verdict `isSafeToExecute === true`
+
+Buys via PancakeSwap V3 SmartRouter (WBNB → meme token). Registers a
+`Position` with TP=2× entry and SL=−30% entry. Polls pool `slot0` every
+30s; sells on TP or SL.
+
+`EXECUTOR_PRIVATE_KEY` is read once at startup and never logged.
+
+See `src/execution/` for the implementation.
