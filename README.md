@@ -219,3 +219,30 @@ Buys via PancakeSwap V3 SmartRouter (WBNB → meme token). Registers a
 `EXECUTOR_PRIVATE_KEY` is read once at startup and never logged.
 
 See `src/execution/` for the implementation.
+
+## Orchestrator + SSE API (CurveSniper component)
+
+The orchestrator wires the monitor, scorer, Guardian, and execution agent
+together. It exposes an Express API with Server-Sent Events for the
+dashboard.
+
+**Endpoints:**
+- `GET  /api/health`     — service status + stats
+- `GET  /api/curves`     — tracked bonding curves + metrics
+- `GET  /api/positions`  — open and closed positions
+- `GET  /api/decisions`  — recent decision-log entries
+- `POST /api/config`     — update `autonomousMode`, `buyAmountBnb`, `graduationThreshold` at runtime
+- `GET  /api/stream`     — SSE stream of all live events
+
+Start with:
+```bash
+npm run start:curvesniper
+```
+
+Runs on `PORT` (default 3001). `AUTONOMOUS_MODE=false` by default — the agent
+logs every intended buy to the decision log but never transacts until you
+flip the switch via `POST /api/config`.
+
+## Frontend
+
+The dashboard lives in `frontend/`. See `frontend/README.md` for setup.
