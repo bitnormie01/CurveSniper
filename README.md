@@ -191,3 +191,15 @@ The contract stores `evaluationId`, `verdict`, `score`, and `timestamp` immutabl
 ## License
 
 MIT
+
+## DGrid Graduation Scorer (CurveSniper component)
+
+The `DGridScorer` wraps the DGrid AI Gateway (OpenAI-compatible) and produces
+a one-shot graduation probability score per token launch. Scores are cached
+in memory — each token is scored exactly once.
+
+- Fail-closed: on API error, timeout, or malformed response → `graduationScore: 0`, `source: 'fallback'`.
+- Never called in the trading hot path.
+- 5-second timeout per call, no retries.
+
+See `src/dgrid/` for the implementation.
