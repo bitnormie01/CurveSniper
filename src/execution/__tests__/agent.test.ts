@@ -293,4 +293,28 @@ describe('ExecutionAgent', () => {
     await vi.advanceTimersByTimeAsync(3000);
     expect(pollEvents.length).toBe(pollCountBefore);
   });
+
+  it('updateConfig: autonomousMode toggled mid-flight blocks subsequent buys', async () => {
+    const clients = makeClients();
+    const positions = new PositionManager();
+    const agent = new ExecutionAgent({ clients, positions, config: defaultConfig });
+
+    // First buy succeeds
+    const result1 = await agent.buy(makeRequest());
+    expect(result1.ok).toBe(true);
+
+    // Toggle autonomous off
+    agent.updateConfig({ autonomousMode: false });
+
+    // Second buy is blocked
+    const result2 = await agent.buy(makeRequest({
+      tokenAddress: '0x0000000000000000000000000000000000000002' as Address,
+    }));
+    expect(result2.ok).toBe(false);
+    if (!result2.ok) {
+      expect(result2.decision.kind).toBe('blocked_autonomous_off');
+    }
+
+    await agent.stop();
+  });
 });

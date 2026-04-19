@@ -313,6 +313,14 @@ export class ExecutionAgent extends EventEmitter<AgentEventMap> {
     this.removeAllListeners();
   }
 
+  /**
+   * Merge a partial config update into the agent's live config.
+   * Called by the orchestrator when RuntimeConfigStore changes.
+   */
+  updateConfig(patch: Partial<AgentConfig>): void {
+    this.config = { ...this.config, ...patch };
+  }
+
   getOpenPositions(): readonly Position[] {
     return this.positions.listOpen();
   }
