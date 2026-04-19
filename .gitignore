@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Foundry artifacts & cache
+artifacts-foundry/
+cache/
+out/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Frontend build (if any)
+frontend/.next/
+frontend/node_modules/
+
+# Process and development artifacts
+HOTFIX-REPORT.md
+PHASE-*-REPORT.md
+SKILL.md
+LIVE_FIRE_*.txt
+MANUAL_TEST_*.txt
+eval_output.json
+local_err.txt
+local_run.txt
+run_*_out.json
+demo-evidence-raw-backup/
+idle_frontend/
+
+# OS Metadata & Downloads
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+*.Identifier
+
+# Node/Package Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Deploy & CI limits
+.vercel/
+.netlify/
