@@ -10,12 +10,9 @@ export default defineConfig({
     environment: 'jsdom',
     globals: false,
     setupFiles: [],
-    api: {
-      host: '127.0.0.1'
-    }
   },
   server: {
-    host: '127.0.0.1'
+    host: '127.0.0.1',
   },
   resolve: {
     alias: {

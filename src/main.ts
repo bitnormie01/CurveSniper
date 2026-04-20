@@ -186,8 +186,8 @@ export async function main(): Promise<void> {
 
   // ---- Listen ----
   const port = parseInt(process.env['PORT'] ?? '3001', 10) || 3001;
-  const server = app.listen(port, () => {
-    logger.info(`[curvesniper] listening on port ${port}`);
+  const server = app.listen(port, '0.0.0.0', () => {
+    logger.info(`[curvesniper] listening on 0.0.0.0:${port}`);
   });
 
   // ---- Graceful shutdown ----

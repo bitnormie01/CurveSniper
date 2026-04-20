@@ -6,7 +6,7 @@ Next.js 14 + Tailwind dashboard for the CurveSniper orchestrator.
 
 ```bash
 cp .env.local.example .env.local
-# Edit BACKEND_URL if the orchestrator isn't on localhost:3001
+# Edit BACKEND_URL if the orchestrator isn't on 127.0.0.1:3001
 npm install
 npm run dev
 ```
