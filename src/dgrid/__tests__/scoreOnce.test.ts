@@ -20,16 +20,20 @@ describe('scoreOnce', () => {
   const dummyInput: ScoreInput = {
     launch: {
       tokenAddress: '0x111' as Address,
-      curveAddress: '0x222' as Address,
       creator: '0x333' as Address,
       name: 'Test Token',
       symbol: 'TEST',
+      totalSupply: 1000n,
+      launchFee: 0n,
       launchedAt: 1000000,
       launchBlock: 12345n,
       launchTxHash: '0xabc' as any,
+      requestId: 1n,
     },
     metrics: {
       bnbRaised: 10,
+      maxFundsBnb: 24,
+      graduationProgress: 10/24,
       fillVelocity: 2,
       uniqueBuyers: 5,
       whaleConcentration: 0.3,
@@ -37,6 +41,7 @@ describe('scoreOnce', () => {
       totalSells: 2,
       lastUpdatedAt: 1300000,
       lastUpdatedBlock: 12350n,
+      liquidityAdded: false,
     },
   };
 

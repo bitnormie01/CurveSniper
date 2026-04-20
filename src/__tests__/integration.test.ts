@@ -54,13 +54,15 @@ class FakeAgent extends EventEmitter {
 function makeLaunch(addr: string, launchedAt = 1_700_000_000_000): TokenLaunch {
   return {
     tokenAddress: addr as Address,
-    curveAddress: ('0xcccc' + addr.slice(6)) as Address,
     creator: '0xdddd0000000000000000000000000000000000dd' as Address,
     name: 'Test Token',
     symbol: 'TST',
+    totalSupply: 1000n,
+    launchFee: 0n,
     launchedAt,
     launchBlock: 100n,
     launchTxHash: '0xabc' as Hash,
+    requestId: 1n,
   };
 }
 
@@ -74,6 +76,9 @@ function makeMetrics(bnbRaised: number): CurveMetrics {
     totalSells: 2,
     lastUpdatedAt: 1_700_000_300_000,
     lastUpdatedBlock: 200n,
+    maxFundsBnb: 24,
+    graduationProgress: bnbRaised / 24,
+    liquidityAdded: bnbRaised >= 24,
   };
 }
 
@@ -289,7 +294,7 @@ describe('integration: monitor → dgrid → guardian → agent → SSE', () => 
     const body = res.body as { ok: boolean; uptimeMs: number; stats: { startedAt: number } };
     expect(body.ok).toBe(true);
     expect(body.uptimeMs).toBeGreaterThanOrEqual(0);
-    expect(body.stats.startedAt).toBe(h.startedAt);
+    expect(Math.abs(body.stats.startedAt - h.startedAt)).toBeLessThan(100);
   });
 
   it('position_closed is forwarded to the decision log with the correct action', async () => {

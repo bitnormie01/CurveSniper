@@ -26,13 +26,15 @@ const TX_HASH: Hash = '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 function makeLaunch(overrides: Partial<TokenLaunch> = {}): TokenLaunch {
   return {
     tokenAddress: MEME,
-    curveAddress: '0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB' as Address,
     creator: '0xCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC' as Address,
     name: 'Meme Token',
     symbol: 'MEME',
+    totalSupply: 1000n,
+    launchFee: 0n,
     launchedAt: Date.now(),
     launchBlock: 100n,
     launchTxHash: TX_HASH,
+    requestId: 1n,
     ...overrides,
   };
 }
@@ -43,6 +45,8 @@ function makeGraduation(launch: TokenLaunch): GraduationEvent {
     launch,
     metrics: {
       bnbRaised: 100,
+      maxFundsBnb: 24,
+      graduationProgress: 1,
       fillVelocity: 5,
       uniqueBuyers: 20,
       whaleConcentration: 0.1,
@@ -50,8 +54,10 @@ function makeGraduation(launch: TokenLaunch): GraduationEvent {
       totalSells: 5,
       lastUpdatedAt: Date.now(),
       lastUpdatedBlock: 200n,
+      liquidityAdded: true,
     },
     graduatedAt: Date.now(),
+    trigger: 'liquidity_added',
   };
 }
 
@@ -396,7 +402,7 @@ describe('Orchestrator', () => {
 
     const error: MonitorError = {
       type: 'monitor_error',
-      stage: 'rpc',
+      stage: 'factory_watch',
       message: 'connection lost',
     };
     monitor.emit('error', error);

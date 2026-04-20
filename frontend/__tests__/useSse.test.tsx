@@ -41,21 +41,25 @@ afterEach(() => { vi.restoreAllMocks(); });
 function makeLaunch(addr: `0x${string}`, launchedAt = 1_700_000_000_000) {
   return {
     tokenAddress: addr,
-    curveAddress: ('0xcccc' + addr.slice(6)) as `0x${string}`,
     creator: '0xdddd0000000000000000000000000000000000dd' as `0x${string}`,
     name: 'Test',
     symbol: 'TST',
+    totalSupply: '1000',
+    launchFee: '0',
     launchedAt,
     launchBlock: '100',
     launchTxHash: '0xabc' as `0x${string}`,
+    requestId: '1',
   };
 }
 
 function makeMetrics(bnbRaised: number) {
   return {
-    bnbRaised, fillVelocity: 0.5, uniqueBuyers: 3, whaleConcentration: 0.2,
+    bnbRaised: bnbRaised, maxFundsBnb: 24, graduationProgress: bnbRaised / 24,
+    fillVelocity: 0.5, uniqueBuyers: 3, whaleConcentration: 0.2,
     totalBuys: 10, totalSells: 1,
     lastUpdatedAt: 1_700_000_100_000, lastUpdatedBlock: '200',
+    liquidityAdded: bnbRaised >= 24,
   };
 }
 

@@ -167,6 +167,8 @@ export class Orchestrator {
 
       const initialMetrics: import('../fourmeme/types.js').CurveMetrics = {
         bnbRaised: 0,
+        maxFundsBnb: 0,
+        graduationProgress: 0,
         fillVelocity: 0,
         uniqueBuyers: 0,
         whaleConcentration: 0,
@@ -174,6 +176,7 @@ export class Orchestrator {
         totalSells: 0,
         lastUpdatedAt: launch.launchedAt,
         lastUpdatedBlock: launch.launchBlock,
+        liquidityAdded: false,
       };
 
       const input: ScoreInput = { launch, metrics: initialMetrics };

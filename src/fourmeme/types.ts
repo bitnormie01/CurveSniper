@@ -1,27 +1,30 @@
 import type { Address, Hash } from 'viem';
 
-export type TokenId = Address;
-
 export interface TokenLaunch {
   tokenAddress: Address;
-  curveAddress: Address;      // bonding-curve contract
   creator: Address;
   name: string;
   symbol: string;
-  launchedAt: number;          // unix ms
+  totalSupply: bigint;
+  launchFee: bigint;
+  launchedAt: number;      // unix ms (block timestamp)
   launchBlock: bigint;
   launchTxHash: Hash;
+  requestId: bigint;
 }
 
 export interface CurveMetrics {
-  bnbRaised: number;           // in BNB, not wei
-  fillVelocity: number;        // BNB per minute since launch
+  bnbRaised: number;              // in BNB (quote token assumed BNB; skip non-BNB tokens)
+  maxFundsBnb: number;             // per-token graduation target
+  graduationProgress: number;      // 0..1  (bnbRaised / maxFundsBnb)
+  fillVelocity: number;            // BNB per minute since launch
   uniqueBuyers: number;
-  whaleConcentration: number;  // 0..1 — largest single buyer's BNB / bnbRaised
+  whaleConcentration: number;      // 0..1
   totalBuys: number;
   totalSells: number;
-  lastUpdatedAt: number;       // unix ms
+  lastUpdatedAt: number;
   lastUpdatedBlock: bigint;
+  liquidityAdded: boolean;         // true after LiquidityAdded event
 }
 
 export interface CurveEvent {
@@ -34,13 +37,14 @@ export interface GraduationEvent {
   type: 'graduation';
   launch: TokenLaunch;
   metrics: CurveMetrics;
-  graduatedAt: number;         // unix ms
+  graduatedAt: number;
+  trigger: 'liquidity_added' | 'funds_reached_max';
 }
 
 export interface MonitorError {
   type: 'monitor_error';
   tokenAddress?: Address;
-  stage: 'factory_watch' | 'curve_poll' | 'log_decode' | 'rpc';
+  stage: 'factory_watch' | 'purchase_watch' | 'sale_watch' | 'liquidity_watch' | 'helper3' | 'block_fetch';
   message: string;
   cause?: unknown;
 }

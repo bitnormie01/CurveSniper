@@ -19,7 +19,7 @@ Four.meme factory events  →  FourMemeMonitor (viem, direct BSC RPC)
 │
 ├─ on launch → DGrid (GPT-4o) scores 0–100, cached one-shot
 │
-├─ on graduation (18 BNB raised)
+├─ on graduation (funds >= maxFunds)
 │      │
 │      └─ IF score ≥ 75
 │             └─ Guardian (4 analyzers, fail-closed)
@@ -68,7 +68,7 @@ npm run dev                   # http://localhost:3000
 
 ## Testing
 
-`npm test` at the repo root runs Vitest across all backend packages including the `src/__tests__/integration.test.ts` end-to-end test.
+`npm test` at the repo root runs Vitest across all backend packages including the `src/__tests__/integration.test.ts` end-to-end test (221 tests).
 
 `cd frontend && npm test` runs the frontend unit tests.
 

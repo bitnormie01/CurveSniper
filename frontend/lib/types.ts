@@ -3,17 +3,21 @@ export type Hash = `0x${string}`;
 
 export interface TokenLaunch {
   tokenAddress: Address;
-  curveAddress: Address;
   creator: Address;
   name: string;
   symbol: string;
+  totalSupply: string;   // bigint-as-string
+  launchFee: string;     // bigint-as-string
   launchedAt: number;
   launchBlock: string;   // bigint-as-string
   launchTxHash: Hash;
+  requestId: string;     // bigint-as-string
 }
 
 export interface CurveMetrics {
   bnbRaised: number;
+  maxFundsBnb: number;
+  graduationProgress: number;
   fillVelocity: number;
   uniqueBuyers: number;
   whaleConcentration: number;
@@ -21,6 +25,7 @@ export interface CurveMetrics {
   totalSells: number;
   lastUpdatedAt: number;
   lastUpdatedBlock: string;
+  liquidityAdded: boolean;
 }
 
 export type Confidence = 'low' | 'medium' | 'high';

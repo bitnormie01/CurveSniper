@@ -31,7 +31,7 @@ export function CurvesPanel({ rows, scores, verdicts }: Props) {
           <div className="px-4 py-8 text-center text-muted text-xs">Waiting for launches…</div>
         )}
         {sorted.map(({ launch, metrics }) => {
-          const progress = metrics.bnbRaised / 18;
+          const progress = metrics.graduationProgress;
           const score = scores.get(launch.tokenAddress)?.graduationScore;
           const verdict = verdicts.get(launch.tokenAddress);
           return (
@@ -50,7 +50,7 @@ export function CurvesPanel({ rows, scores, verdicts }: Props) {
               </div>
               <MetricBar value={progress} />
               <div className="flex items-center justify-between mt-1 text-xs text-muted tabular-nums">
-                <span>{formatBnb(metrics.bnbRaised)} / 18 BNB</span>
+                <span>{formatBnb(metrics.bnbRaised)} / {formatBnb(metrics.maxFundsBnb)} BNB</span>
                 <span>{metrics.fillVelocity.toFixed(3)} BNB/min</span>
                 <span>{formatRelativeTime(launch.launchedAt)}</span>
               </div>

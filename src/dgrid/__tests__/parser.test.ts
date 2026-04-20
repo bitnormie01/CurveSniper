@@ -7,16 +7,20 @@ describe('parseScoreResponse', () => {
   const dummyInput: ScoreInput = {
     launch: {
       tokenAddress: '0x1111111111111111111111111111111111111111' as Address,
-      curveAddress: '0x2222222222222222222222222222222222222222' as Address,
       creator: '0x3333333333333333333333333333333333333333' as Address,
       name: 'Test Token',
       symbol: 'TEST',
+      totalSupply: 1000n,
+      launchFee: 0n,
       launchedAt: 1000000,
       launchBlock: 12345n,
       launchTxHash: '0xabc' as any,
+      requestId: 1n,
     },
     metrics: {
       bnbRaised: 10,
+      maxFundsBnb: 24,
+      graduationProgress: 10 / 24,
       fillVelocity: 2,
       uniqueBuyers: 5,
       whaleConcentration: 0.3,
@@ -24,6 +28,7 @@ describe('parseScoreResponse', () => {
       totalSells: 2,
       lastUpdatedAt: 1300000,
       lastUpdatedBlock: 12350n,
+      liquidityAdded: false,
     },
   };
 

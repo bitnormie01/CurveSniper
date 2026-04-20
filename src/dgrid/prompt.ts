@@ -4,7 +4,7 @@ import type { ScoreInput } from './types.js';
 export function buildScoringMessages(
   input: ScoreInput,
 ): ChatCompletionMessageParam[] {
-  const systemMessageContent = `You are a DeFi analyst scoring the probability that a Four.meme bonding-curve token on BNB Chain will graduate (reach 18 BNB raised and migrate to PancakeSwap).
+  const systemMessageContent = `You are a DeFi analyst scoring the probability that a Four.meme bonding-curve token on BNB Chain will graduate (funds reaches the token's own maxFunds target (varies per token) and migrate to PancakeSwap).
 
 Respond with EXACTLY one JSON object and nothing else. No markdown fences. No preamble. No trailing text.
 
@@ -36,7 +36,8 @@ Weight healthy fillVelocity and high uniqueBuyers positively. Weight whaleConcen
     ageMinutes,
     metrics: {
       bnbRaised: input.metrics.bnbRaised,
-      graduationThresholdBnb: 18,
+      maxFundsBnb: input.metrics.maxFundsBnb,
+      graduationProgress: input.metrics.graduationProgress,
       fillVelocityBnbPerMin: input.metrics.fillVelocity,
       uniqueBuyers: input.metrics.uniqueBuyers,
       whaleConcentration: input.metrics.whaleConcentration,

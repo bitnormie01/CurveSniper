@@ -30,7 +30,7 @@ Four.meme factory events  →  FourMemeMonitor (viem, direct BSC RPC)
 │
 ├─ on launch → DGrid (GPT-4o) scores 0–100, cached one-shot
 │
-├─ on graduation (18 BNB raised)
+├─ on graduation (funds >= maxFunds)
 │      │
 │      └─ IF score ≥ 75
 │             └─ Guardian (4 analyzers, fail-closed)
@@ -70,11 +70,12 @@ buy.
 - PancakeSwap V3 SmartRouter: `0x13f4EA83D0bd40E75C8222255bc855a974568Dd4`
 - PancakeSwap V3 Factory:     `0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865`
 - WBNB:                       `0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c`
-- Four.meme Factory:          `0x5c7c7246bfe3de95a3f9f9f1a29e069daab4ad54`
+- Four.meme TokenManager2:      `0x5c952063c7fc8610FFDB798152D69F0B9550762b`
+- Four.meme Helper3:            `0xF251F83e40a78868FcfA3FA4599Dad6494E46034`
 
 ## Test discipline
 
-`npm test` — <N> unit + integration tests, 0 failures. Every phase was
+`npm test` — 221 unit + integration tests, 0 failures. Every phase was
 committed only after the test suite was green. The integration test boots
 the full orchestrator with mocked monitor/scorer/guardian/agent and
 asserts the four gate-paths: happy, low-score, unsafe, autonomous-off.
