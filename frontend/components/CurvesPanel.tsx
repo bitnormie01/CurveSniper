@@ -50,7 +50,7 @@ export function CurvesPanel({ rows, scores, verdicts }: Props) {
               </div>
               <MetricBar value={progress} />
               <div className="flex items-center justify-between mt-1 text-xs text-muted tabular-nums">
-                <span>{formatBnb(metrics.bnbRaised)} / {formatBnb(metrics.maxFundsBnb)} BNB</span>
+                <span>{formatBnb(metrics.bnbRaised)} / {formatBnb(metrics.maxFundsBnb)}</span>
                 <span>{metrics.fillVelocity.toFixed(3)} BNB/min</span>
                 <span>{formatRelativeTime(launch.launchedAt)}</span>
               </div>
