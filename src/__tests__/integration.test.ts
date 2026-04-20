@@ -17,6 +17,9 @@ import type { Address, Hash } from 'viem';
 import type { TokenLaunch, CurveMetrics } from '../fourmeme/types.js';
 import type { GraduationScore } from '../dgrid/types.js';
 import type { GuardianVerdict, Position } from '../execution/types.js';
+import type { MonitorLike } from '../orchestrator/orchestrator.js';
+import type { DGridScorer } from '../dgrid/scorer.js';
+import type { ExecutionAgent } from '../execution/agent.js';
 
 // Mock the guardian module before importing orchestrator code that uses it.
 vi.mock('../orchestrator/guardian.js', () => ({
@@ -130,10 +133,10 @@ async function boot(): Promise<Harness> {
   const positions = new PositionManager(5);
 
   const orchestrator = new Orchestrator({
-    monitor: monitor as any,
-    scorer: scorer as any,
+    monitor: monitor as unknown as MonitorLike,
+    scorer: scorer as unknown as DGridScorer,
     scoreCache: cache,
-    agent: agent as any,
+    agent: agent as unknown as ExecutionAgent,
     positions,
     bus,
     config,
