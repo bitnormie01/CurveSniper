@@ -14,12 +14,12 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { EventEmitter } from 'node:events';
+import { createPublicClient, http } from 'viem';
+import { bsc } from 'viem/chains';
 import { logger } from './utils/logger.js';
 import { OrchestratorEventBus } from './orchestrator/eventBus.js';
 import { RuntimeConfigStore } from './orchestrator/configStore.js';
 import { Orchestrator } from './orchestrator/orchestrator.js';
-import type { MonitorLike } from './orchestrator/orchestrator.js';
 import { DGridScorer } from './dgrid/scorer.js';
 import { createDGridClient } from './dgrid/client.js';
 import { InMemoryScoreCache } from './dgrid/cache.js';
@@ -30,30 +30,7 @@ import type { ExecutionClients } from './execution/wallet.js';
 import { createSseBroadcaster } from './server/sse.js';
 import { attachCurveSniperRoutes } from './server/index.js';
 import type { Address } from 'viem';
-import type { TokenLaunch, CurveMetrics } from './fourmeme/types.js';
-
-// ---------------------------------------------------------------------------
-// Stub monitor for when FourMemeMonitor isn't fully implemented
-// ---------------------------------------------------------------------------
-class StubMonitor extends EventEmitter implements MonitorLike {
-  private tokens: TokenLaunch[] = [];
-
-  async start(): Promise<void> {
-    logger.info('[curvesniper] stub monitor started (no concrete FourMemeMonitor available)');
-  }
-
-  async stop(): Promise<void> {
-    this.removeAllListeners();
-  }
-
-  getTrackedTokens(): readonly TokenLaunch[] {
-    return this.tokens;
-  }
-
-  getMetrics(_tokenAddress: Address): CurveMetrics | undefined {
-    return undefined;
-  }
-}
+import { FourMemeMonitor } from './fourmeme/monitor.js';
 
 // ---------------------------------------------------------------------------
 // Main
@@ -72,8 +49,20 @@ export async function main(): Promise<void> {
   const buyAmountBnb = parseFloat(process.env['BUY_AMOUNT_BNB'] ?? '0.01') || 0.01;
   const graduationThreshold = parseInt(process.env['GRADUATION_THRESHOLD'] ?? '75', 10) || 75;
 
-  // ---- Monitor ----
-  const monitor: MonitorLike = new StubMonitor();
+  // ---- Monitor (real FourMemeMonitor against BSC mainnet) ----
+  const bscClient = createPublicClient({
+    chain: bsc,
+    transport: http(bscRpcUrl),
+  });
+
+  const pollIntervalMs = parseInt(process.env['FOUR_MEME_POLL_INTERVAL_MS'] ?? '15000', 10) || 15000;
+  const maxTrackedTokens = parseInt(process.env['FOUR_MEME_MAX_TRACKED_TOKENS'] ?? '500', 10) || 500;
+
+  const monitor = new FourMemeMonitor({
+    client: bscClient,
+    pollIntervalMs,
+    maxTrackedTokens,
+  });
 
   // ---- DGrid scorer ----
   const dgridApiKey = process.env['DGRID_API_KEY'] ?? '';
