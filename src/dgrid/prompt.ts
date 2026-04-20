@@ -22,7 +22,15 @@ Scoring guidance:
 - 61 to 85: likely to graduate based on current momentum
 - 86 to 100: strong graduation signal (healthy velocity, distributed buyers, no red flags)
 
-Weight healthy fillVelocity and high uniqueBuyers positively. Weight whaleConcentration above 0.4 and fillVelocity below 0.1 BNB/min negatively.`;
+Weight healthy fillVelocity and high uniqueBuyers positively. Weight whaleConcentration above 0.4 and fillVelocity below 0.1 BNB/min negatively.
+
+If metrics (bnbRaised, fillVelocity, uniqueBuyers, etc.) are all zero, this is a brand new launch with no on-chain activity yet. In this case, score the token based on the "vibe" and "meme-potential" of its Name and Symbol:
+- High score (80+): Catchy, trending, or professional-looking meme names/symbols that tap into current trends or culture.
+- Medium score (40-79): Decent names with some appeal but nothing standout.
+- Low score (<30): Random gibberish, keyboard smashes, or low-effort names with no meme or brand value.
+Always provide reasoning about WHY the name/symbol is appealing or not.
+
+Do not round scores to the nearest 5 or 10. Use the full 0-100 scale to reflect subtle differences in meme-vibe, creator reputation (if available), and name appeal. For example, a 78 is different from an 82.`;
 
   const ageMinutes = Math.round(((input.metrics.lastUpdatedAt - input.launch.launchedAt) / 60_000) * 100) / 100;
 
