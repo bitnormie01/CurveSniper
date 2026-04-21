@@ -41,38 +41,40 @@ function reducer(state: State, action: Action): State {
         case 'curve_update':
         case 'graduation': {
           const curves = new Map(state.curves);
-          curves.set(e.launch.tokenAddress, { launch: e.launch, metrics: e.metrics });
+          curves.set(e.launch.tokenAddress.toLowerCase() as unknown as Address, { launch: e.launch, metrics: e.metrics });
           // Cap map size; drop oldest by launchedAt.
           if (curves.size > MAX_CURVES) {
             const oldest = [...curves.values()].sort((a, b) => a.launch.launchedAt - b.launch.launchedAt)[0];
-            if (oldest) curves.delete(oldest.launch.tokenAddress);
+            if (oldest) curves.delete(oldest.launch.tokenAddress.toLowerCase() as unknown as Address);
           }
           return { ...state, curves };
         }
         case 'score': {
           const scores = new Map(state.scores);
-          scores.set(e.tokenAddress, e.score);
+          scores.set(e.tokenAddress.toLowerCase() as unknown as Address, e.score);
           return { ...state, scores };
         }
         case 'guardian': {
           const verdicts = new Map(state.verdicts);
-          verdicts.set(e.tokenAddress, e.verdict);
+          verdicts.set(e.tokenAddress.toLowerCase() as unknown as Address, e.verdict);
           return { ...state, verdicts };
         }
         case 'position_opened':
         case 'position_closed': {
           const positions = new Map(state.positions);
-          positions.set(e.position.tokenAddress, e.position);
+          positions.set(e.position.tokenAddress.toLowerCase() as unknown as Address, e.position);
           return { ...state, positions };
         }
         case 'position_poll': {
           const positions = new Map(state.positions);
-          positions.set(e.position.tokenAddress, e.position);
+          positions.set(e.position.tokenAddress.toLowerCase() as unknown as Address, e.position);
           const positionPrices = new Map(state.positionPrices);
-          positionPrices.set(e.position.tokenAddress, e.currentPriceBnb);
+          positionPrices.set(e.position.tokenAddress.toLowerCase() as unknown as Address, e.currentPriceBnb);
           return { ...state, positions, positionPrices };
         }
         case 'decision': {
+          const exists = state.decisions.some(d => d.id === e.entry.id);
+          if (exists) return state;
           const decisions = [e.entry, ...state.decisions].slice(0, DECISION_CAP);
           return { ...state, decisions };
         }

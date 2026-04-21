@@ -14,6 +14,7 @@ import {
   CURVE_POLL_INTERVAL_MS,
   MAX_TRACKED_TOKENS_DEFAULT
 } from './constants.js';
+import { WBNB } from '../execution/constants.js';
 import { TOKEN_MANAGER_2_ABI } from './abi/tokenManager2.js';
 import { HELPER3_ABI } from './abi/helper3.js';
 import { computeMetrics, type BuyLog, type SellLog } from './metrics.js';
@@ -135,7 +136,7 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
   }
 
   getMetrics(tokenAddress: Address): CurveMetrics | undefined {
-    return this.tracked.get(tokenAddress)?.metrics;
+    return this.tracked.get(tokenAddress.toLowerCase() as Address)?.metrics;
   }
 
   private async handleTokenCreate(log: any) {
@@ -211,7 +212,7 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
       }
     }
     
-    this.tracked.set(launch.tokenAddress, {
+    this.tracked.set(launch.tokenAddress.toLowerCase() as Address, {
       launch,
       buys: [],
       sells: [],
@@ -225,23 +226,23 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
         this.emitError('helper3', String(err), launch.tokenAddress, err);
         if (errors >= 3) {
           this.emitError('helper3', 'halted poller due to consecutive errors', launch.tokenAddress);
-          clearInterval(this.intervals.get(launch.tokenAddress));
-          this.intervals.delete(launch.tokenAddress);
+          clearInterval(this.intervals.get(launch.tokenAddress.toLowerCase() as Address));
+          this.intervals.delete(launch.tokenAddress.toLowerCase() as Address);
         }
       });
     }, this.pollIntervalMs);
     
-    this.intervals.set(launch.tokenAddress, interval);
+    this.intervals.set(launch.tokenAddress.toLowerCase() as Address, interval);
   }
 
   private async reconcile(token: Address) {
-    if (this.graduated.has(token)) {
-      clearInterval(this.intervals.get(token));
-      this.intervals.delete(token);
+    if (this.graduated.has(token.toLowerCase() as Address)) {
+      clearInterval(this.intervals.get(token.toLowerCase() as Address));
+      this.intervals.delete(token.toLowerCase() as Address);
       return;
     }
 
-    const state = this.tracked.get(token);
+    const state = this.tracked.get(token.toLowerCase() as Address);
     if (!state) return;
 
     const info: any = await this.client.readContract({
@@ -272,7 +273,7 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
   private handleTokenPurchase(log: any) {
     const { args, blockNumber } = log;
     const token = args.token as Address;
-    const state = this.tracked.get(token);
+    const state = this.tracked.get(token.toLowerCase() as Address);
     if (!state) return;
 
     state.buys.push({
@@ -290,7 +291,7 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
   private handleTokenSale(log: any) {
     const { args, blockNumber } = log;
     const token = args.token as Address;
-    const state = this.tracked.get(token);
+    const state = this.tracked.get(token.toLowerCase() as Address);
     if (!state) return;
 
     state.sells.push({
@@ -314,24 +315,24 @@ export class FourMemeMonitor extends EventEmitter<MonitorEventMap> {
     
     // However, I should check base vs token1. Wait, let's just use token1 as instructed!
     
-    const tokenAddr = args.token1 as Address;
-    const state = this.tracked.get(tokenAddr);
+    const tokenAddr = (args.token0.toLowerCase() === WBNB.toLowerCase() ? args.token1 : args.token0) as Address;
+    const state = this.tracked.get(tokenAddr.toLowerCase() as Address);
     if (!state) return;
 
     this.doGraduate(tokenAddr, state, 'liquidity_added');
   }
 
   private doGraduate(token: Address, state: TrackedState, trigger: 'liquidity_added' | 'funds_reached_max') {
-    if (this.graduated.has(token)) return;
-    this.graduated.add(token);
+    if (this.graduated.has(token.toLowerCase() as Address)) return;
+    this.graduated.add(token.toLowerCase() as Address);
     
     state.metrics.graduationProgress = 1;
     if (trigger === 'liquidity_added') {
        state.metrics.liquidityAdded = true;
     }
 
-    clearInterval(this.intervals.get(token));
-    this.intervals.delete(token);
+    clearInterval(this.intervals.get(token.toLowerCase() as Address));
+    this.intervals.delete(token.toLowerCase() as Address);
 
     this.emit('graduation', {
       type: 'graduation',

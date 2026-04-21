@@ -179,6 +179,7 @@ export class ExecutionAgent extends EventEmitter<AgentEventMap> {
   }
 
   private startPollLoop(tokenAddress: Address, pool: PoolInfo, decimals: number): void {
+    if (this.pollIntervals.has(tokenAddress.toLowerCase())) { clearInterval(this.pollIntervals.get(tokenAddress.toLowerCase())); }
     const key = tokenAddress.toLowerCase();
     const intervalId = setInterval(() => {
       // Fire-and-forget the async poll; errors are caught inside
@@ -243,8 +244,7 @@ export class ExecutionAgent extends EventEmitter<AgentEventMap> {
     }
 
     // Compute minimum BNB output with slippage
-    const referencePrice = reason === 'closed_tp' ? position.takeProfitBnb : position.stopLossBnb;
-    const expectedBnb = referencePrice * Number(balance) / 10 ** decimals;
+    const expectedBnb = currentPrice * Number(balance) / 10 ** decimals;
     const slippageMultiplier = 1 - this.config.defaultSlippageBps / 10000;
     const minBnbOut = expectedBnb * slippageMultiplier;
     const amountOutMinBnb = minBnbOut > 0 ? BigInt(Math.floor(minBnbOut * 10 ** 18)) : 0n;

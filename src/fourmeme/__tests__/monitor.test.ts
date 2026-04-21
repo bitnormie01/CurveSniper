@@ -115,8 +115,8 @@ describe('FourMemeMonitor', () => {
       if (e.trigger === 'liquidity_added') gradEmitted++;
     });
 
-    onLiq([{ args: { token1: '0x123' } }]);
-    onLiq([{ args: { token1: '0x123' } }]); // duplicate should be ignored
+    onLiq([{ args: { token0: '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c', token1: '0x123' } }]);
+    onLiq([{ args: { token0: '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c', token1: '0x123' } }]); // duplicate should be ignored
     
     expect(gradEmitted).toBe(1);
   });
