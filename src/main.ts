@@ -166,6 +166,7 @@ export async function main(): Promise<void> {
     monitor,
     positions,
     broadcaster,
+    scoreCache,
     startedAt,
   });
 

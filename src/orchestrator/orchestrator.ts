@@ -187,7 +187,7 @@ export class Orchestrator {
 
       this.stats.tokensScored++;
 
-      this.bus.publish({ kind: 'score', tokenAddress: launch.tokenAddress, score });
+      this.bus.publish({ kind: 'score', tokenAddress: launch.tokenAddress.toLowerCase() as Address, score });
       this.bus.publish({
         kind: 'decision',
         entry: makeDecision({

@@ -9,6 +9,7 @@ import { MetricBar } from './MetricBar';
 interface Row {
   launch: TokenLaunch;
   metrics: CurveMetrics;
+  score?: GraduationScore;
 }
 
 interface Props {
@@ -30,10 +31,10 @@ export function CurvesPanel({ rows, scores, verdicts }: Props) {
         {sorted.length === 0 && (
           <div className="px-4 py-8 text-center text-muted text-xs">Waiting for launches…</div>
         )}
-        {sorted.map(({ launch, metrics }) => {
+        {sorted.map(({ launch, metrics, score: initialScore }) => {
           const progress = metrics.graduationProgress;
-          const score = scores.get(launch.tokenAddress)?.graduationScore;
-          const verdict = verdicts.get(launch.tokenAddress);
+          const score = scores.get(launch.tokenAddress.toLowerCase() as Address)?.graduationScore ?? initialScore?.graduationScore;
+          const verdict = verdicts.get(launch.tokenAddress.toLowerCase() as Address);
           return (
             <div key={launch.tokenAddress} className="px-4 py-3 border-b border-border/50 last:border-0">
               <div className="flex items-center justify-between mb-1">

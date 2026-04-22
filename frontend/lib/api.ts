@@ -5,11 +5,13 @@ import type {
   RuntimeConfig,
   TokenLaunch,
   CurveMetrics,
+  GraduationScore,
 } from './types';
 
 export interface CurveSnapshot {
   launch: TokenLaunch;
   metrics: CurveMetrics;
+  score?: GraduationScore;
 }
 
 async function jsonFetch<T>(input: string, init?: RequestInit): Promise<T> {

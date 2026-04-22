@@ -86,6 +86,7 @@ function makeTestDeps(): RouteDeps {
     monitor,
     positions,
     broadcaster,
+    scoreCache: new Map() as unknown as import('../../dgrid/types.js').ScoreCache,
     startedAt: Date.now() - 5000,
   };
 }

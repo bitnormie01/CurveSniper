@@ -154,7 +154,7 @@ async function boot(): Promise<Harness> {
   const app = express();
   app.use(express.json());
   app.use('/', createCurveSniperRouter({
-    orchestrator, bus, config, monitor: monitor as never, positions, broadcaster, startedAt,
+    orchestrator, bus, config, monitor: monitor as never, positions, broadcaster, scoreCache: cache, startedAt,
   }));
 
   return { app, bus, config, monitor, scorer, cache, agent, positions, orchestrator, startedAt };

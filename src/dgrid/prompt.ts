@@ -16,21 +16,22 @@ Schema:
   "redFlags": array of short strings (each under 60 chars), zero to ten items
 }
 
-Scoring guidance:
-- 0 to 30: very unlikely to graduate (stagnant fill velocity, whale-dominated, suspicious creator)
-- 31 to 60: uncertain, could go either way
-- 61 to 85: likely to graduate based on current momentum
-- 86 to 100: strong graduation signal (healthy velocity, distributed buyers, no red flags)
+Scoring Instructions:
+1. EVALUATION REGIME:
+   - If metrics are ZERO: You are a 'Vibe Analyst'. Score based 100% on the Name and Symbol. 
+     * BASELINE: A generic but clean name starts at 50.
+     * PREMIUM (70-90): Trending memes, catchy/funny concepts, or professional branding (e.g., 'CHAD', 'SpacePepe', 'MoonRat').
+     * TRASH (0-20): Keyboard mashes (asdf), strings of numbers, or offensive/low-effort gibberish.
+   - If metrics are NON-ZERO: You are a 'Momentum Analyst'. Weigh Fill Velocity and Unique Buyers at 80% of the score.
 
-Weight healthy fillVelocity and high uniqueBuyers positively. Weight whaleConcentration above 0.4 and fillVelocity below 0.1 BNB/min negatively.
+2. GRANULARITY:
+   - Use the full 0-100 scale. 
+   - AVOID multiples of 5 or 10. We want precise numbers like 72, 84, 19, 43.
+   - A score of 75 is the 'Buy Trigger'. Be decisive. If it looks like a winner, push it above 75.
 
-If metrics (bnbRaised, fillVelocity, uniqueBuyers, etc.) are all zero, this is a brand new launch with no on-chain activity yet. In this case, score the token based on the "vibe" and "meme-potential" of its Name and Symbol:
-- High score (80+): Catchy, trending, or professional-looking meme names/symbols that tap into current trends or culture.
-- Medium score (40-79): Decent names with some appeal but nothing standout.
-- Low score (<30): Random gibberish, keyboard smashes, or low-effort names with no meme or brand value.
-Always provide reasoning about WHY the name/symbol is appealing or not.
-
-Do not round scores to the nearest 5 or 10. Use the full 0-100 scale to reflect subtle differences in meme-vibe, creator reputation (if available), and name appeal. For example, a 78 is different from an 82.`;
+3. OUTPUT:
+   - Return a single integer. 
+   - In your 'reasoning', briefly mention if you are scoring based on 'Vibe' or 'Momentum'.`;
 
   const ageMinutes = Math.round(((input.metrics.lastUpdatedAt - input.launch.launchedAt) / 60_000) * 100) / 100;
 

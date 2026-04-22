@@ -3,6 +3,7 @@ import type { Request, Response } from 'express';
 import type { Orchestrator } from '../orchestrator/orchestrator.js';
 import type { OrchestratorEventBus } from '../orchestrator/eventBus.js';
 import type { RuntimeConfigStore } from '../orchestrator/configStore.js';
+import type { ScoreCache } from '../dgrid/types.js';
 import type { MonitorLike } from '../orchestrator/orchestrator.js';
 import type { PositionManager } from '../execution/positionManager.js';
 import type { SseBroadcaster } from './sse.js';
@@ -14,6 +15,7 @@ export interface RouteDeps {
   monitor: MonitorLike;
   positions: PositionManager;
   broadcaster: SseBroadcaster;
+  scoreCache: ScoreCache;
   startedAt: number;
 }
 
@@ -58,7 +60,8 @@ export function createCurveSniperRouter(deps: RouteDeps): Router {
         .map((launch) => {
           const metrics = deps.monitor.getMetrics(launch.tokenAddress);
           if (!metrics) return null;
-          return { launch, metrics };
+          const score = deps.scoreCache.get(launch.tokenAddress.toLowerCase() as import('viem').Address);
+          return { launch, metrics, score };
         })
         .filter((c): c is NonNullable<typeof c> => c !== null);
 
