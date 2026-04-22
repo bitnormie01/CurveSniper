@@ -58,3 +58,21 @@ pnpm-debug.log*
 # Deploy & CI limits
 .vercel/
 .netlify/
+vercel.json
+
+# Temp/dev scripts & artifacts
+factory_abi_temp.json
+fix_all.js
+scripts/live-fire.ts
+scripts/manual-test.ts
+
+# Legacy Guardian Protocol HSK frontend (not used in CurveSniper)
+frontend/src/
+frontend/index.html
+
+# Demo-video generated/config files
+demo-video/package-lock.json
+demo-video/.prettierrc
+demo-video/eslint.config.mjs
+demo-video/src/index.css
+demo-video/src/style.css
