@@ -569,7 +569,7 @@ const OutroScene: React.FC = () => {
             background: GLASS, border: `1px solid ${GLASS_BORDER}`,
           }}>
             <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: 28, fontFamily: "'Inter', sans-serif" }}>
-              github.com/dorahacks/curvesniper
+              github.com/bitnormie01/CurveSniper
             </span>
           </div>
           <div style={{ marginTop: 24 }}>
